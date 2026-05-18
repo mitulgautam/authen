@@ -71,6 +71,15 @@ public class AuthServiceImpl
         String accessToken = jwtService.generateAccessToken(user.getEmail());
         String refreshToken = jwtService.generateRefreshToken(user.getEmail());
 
+        refreshTokenRepository.save(
+                RefreshToken.builder()
+                        .token(refreshToken)
+                        .user(user)
+                        .expiryDate(LocalDateTime.now().plusDays(7))
+                        .revoked(false)
+                        .build()
+        );
+
         return new AuthResponse(accessToken, refreshToken);
     }
 
