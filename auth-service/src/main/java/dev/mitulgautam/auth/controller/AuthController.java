@@ -1,6 +1,7 @@
 package dev.mitulgautam.auth.controller;
 
 import dev.mitulgautam.auth.dto.request.LoginRequest;
+import dev.mitulgautam.auth.dto.request.RefreshTokenRequest;
 import dev.mitulgautam.auth.dto.request.RegisterRequest;
 import dev.mitulgautam.auth.dto.response.AuthResponse;
 import dev.mitulgautam.auth.service.AuthService;
@@ -29,5 +30,12 @@ public class AuthController {
             @Valid @RequestBody LoginRequest request
     ) {
         return authService.login(request);
+    }
+
+    @PostMapping("/refresh")
+    public AuthResponse refresh(
+            @Valid @RequestBody RefreshTokenRequest request
+    ) {
+        return authService.refreshToken(request);
     }
 }

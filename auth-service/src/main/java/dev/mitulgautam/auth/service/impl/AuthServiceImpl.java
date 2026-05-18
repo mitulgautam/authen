@@ -1,9 +1,12 @@
 package dev.mitulgautam.auth.service.impl;
 
 import dev.mitulgautam.auth.dto.request.LoginRequest;
+import dev.mitulgautam.auth.dto.request.RefreshTokenRequest;
 import dev.mitulgautam.auth.dto.request.RegisterRequest;
 import dev.mitulgautam.auth.dto.response.AuthResponse;
+import dev.mitulgautam.auth.entity.RefreshToken;
 import dev.mitulgautam.auth.entity.User;
+import dev.mitulgautam.auth.repository.RefreshTokenRepository;
 import dev.mitulgautam.auth.repository.UserRepository;
 import dev.mitulgautam.auth.security.jwt.JwtService;
 import dev.mitulgautam.auth.service.AuthService;
@@ -21,6 +24,7 @@ public class AuthServiceImpl
     private final JwtService jwtService;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final RefreshTokenRepository refreshTokenRepository;
 
     @Override
     public AuthResponse login(LoginRequest request) {
@@ -31,9 +35,19 @@ public class AuthServiceImpl
             throw new RuntimeException("Passwords don't match");
         }
 
-        String token = jwtService.generateAccessToken(user.getEmail());
+        String accessToken = jwtService.generateAccessToken(user.getEmail());
+        String refreshToken = jwtService.generateRefreshToken(user.getEmail());
 
-        return new AuthResponse(token);
+        refreshTokenRepository.save(
+                RefreshToken.builder()
+                        .token(refreshToken)
+                        .user(user)
+                        .expiryDate(LocalDateTime.now().plusDays(7))
+                        .revoked(false)
+                        .build()
+        );
+
+        return new AuthResponse(accessToken, refreshToken);
     }
 
     @Override
@@ -54,8 +68,47 @@ public class AuthServiceImpl
 
         userRepository.save(user);
 
-        String token = jwtService.generateAccessToken(user.getEmail());
+        String accessToken = jwtService.generateAccessToken(user.getEmail());
+        String refreshToken = jwtService.generateRefreshToken(user.getEmail());
 
-        return new AuthResponse(token);
+        return new AuthResponse(accessToken, refreshToken);
+    }
+
+    @Override
+    public AuthResponse refreshToken(RefreshTokenRequest request) {
+
+        RefreshToken existingToken = refreshTokenRepository
+                .findByToken(request.getRefreshToken())
+                .orElseThrow(() -> new RuntimeException("Invalid refresh token"));
+
+        if (Boolean.TRUE.equals(existingToken.getRevoked())) {
+            throw new RuntimeException("Refresh token revoked");
+        }
+
+        if (!jwtService.isTokenValid(existingToken.getToken())) {
+            throw new RuntimeException("Refresh token expired");
+        }
+
+        existingToken.setRevoked(true);
+        refreshTokenRepository.save(existingToken);
+
+        User user = existingToken.getUser();
+
+        String newAccessToken =
+                jwtService.generateAccessToken(user.getEmail());
+
+        String newRefreshToken =
+                jwtService.generateRefreshToken(user.getEmail());
+
+        refreshTokenRepository.save(
+                RefreshToken.builder()
+                        .token(newRefreshToken)
+                        .user(user)
+                        .expiryDate(LocalDateTime.now().plusDays(7))
+                        .revoked(false)
+                        .build()
+        );
+
+        return new AuthResponse(newAccessToken, newRefreshToken);
     }
 }
