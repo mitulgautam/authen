@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="UltimateRestCollectionService">
+    <option name="rootNodes">
+      <list>
+        <node id="550ef78b-cd54-462d-ab4c-e26857a7faf2" name="Default Collection" isFolder="true">
+          <option name="folder" value="true" />
+          <children>
+            <node id="75d10b89-6f39-49fd-b427-0a9caf24c6e4" name="RegisterRequest">
+              <request name="RegisterRequest" method="POST" url="http://localhost:8081/api/v1/auth/register">
+                <bodyContent>{
+  &quot;email&quot; : &quot;mitulgautam@outlook.com&quot;,
+  &quot;password&quot; : &quot;password&quot;,
+  &quot;firstName&quot; : &quot;Mitul &quot;,
+  &quot;lastName&quot; : &quot;Gautam&quot;
+}</bodyContent>
+              </request>
+            </node>
+            <node id="a4b5d3af-5067-426a-9621-531d726c68af" name="LoginRequest">
+              <request name="LoginRequest" method="POST" url="http://localhost:8081/api/v1/auth/login">
+                <bodyContent>{
+  &quot;email&quot; : &quot;mitulgautam@outlook.com&quot;,
+  &quot;password&quot; : &quot;password&quot;
+}</bodyContent>
+              </request>
+            </node>
+          </children>
+        </node>
+      </list>
+    </option>
+  </component>
+</project>

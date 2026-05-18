@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="UltimateRestApiCache">
+    <cachedApis>
+      <api method="POST" url="/api/v1/auth/register" className="dev.mitulgautam.auth.controller.AuthController" methodName="register" moduleName="auth-service.main">
+        <params>
+          <param name="body" value="{&#10;  &quot;email&quot; : &quot;&quot;,&#10;  &quot;password&quot; : &quot;&quot;,&#10;  &quot;firstName&quot; : &quot;&quot;,&#10;  &quot;lastName&quot; : &quot;&quot;&#10;}" type="BODY" dataType="RegisterRequest" />
+        </params>
+      </api>
+      <api method="POST" url="/api/v1/auth/login" className="dev.mitulgautam.auth.controller.AuthController" methodName="login" moduleName="auth-service.main">
+        <params>
+          <param name="body" value="{&#10;  &quot;email&quot; : &quot;&quot;,&#10;  &quot;password&quot; : &quot;&quot;&#10;}" type="BODY" dataType="LoginRequest" />
+        </params>
+      </api>
+    </cachedApis>
+  </component>
+</project>

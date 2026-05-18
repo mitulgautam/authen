@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="UltimateRestHistory">
+    <items>
+      <historyItem>
+        <option name="timestamp" value="1779120844997" />
+        <request method="POST" url="http://localhost:8081/api/v1/auth/login">
+          <bodyContent>{
+  &quot;email&quot; : &quot;mitulgautam@outlook.com&quot;,
+  &quot;password&quot; : &quot;password&quot;
+}</bodyContent>
+        </request>
+      </historyItem>
+      <historyItem>
+        <option name="timestamp" value="1779120813001" />
+        <request method="POST" url="http://localhost:8081/api/v1/auth/register">
+          <bodyContent>{
+  &quot;email&quot; : &quot;mitulgautam@outlook.com&quot;,
+  &quot;password&quot; : &quot;password&quot;,
+  &quot;firstName&quot; : &quot;Mitul &quot;,
+  &quot;lastName&quot; : &quot;Gautam&quot;
+}</bodyContent>
+        </request>
+      </historyItem>
+      <historyItem>
+        <option name="timestamp" value="1779120809668" />
+        <request method="POST" url="http://localhost:8080/api/v1/auth/register">
+          <bodyContent>{
+  &quot;email&quot; : &quot;mitulgautam@outlook.com&quot;,
+  &quot;password&quot; : &quot;password&quot;,
+  &quot;firstName&quot; : &quot;Mitul &quot;,
+  &quot;lastName&quot; : &quot;Gautam&quot;
+}</bodyContent>
+        </request>
+      </historyItem>
+      <historyItem>
+        <option name="timestamp" value="1779120792922" />
+        <request method="POST" url="http://localhost:8081/api/v1/auth/login">
+          <bodyContent>{
+  &quot;email&quot; : &quot;mitulgautam@outlook.com&quot;,
+  &quot;password&quot; : &quot;password&quot;
+}</bodyContent>
+        </request>
+      </historyItem>
+      <historyItem>
+        <option name="timestamp" value="1779120786364" />
+        <request method="POST" url="http://localhost:8080/api/v1/auth/login">
+          <bodyContent>{
+  &quot;email&quot; : &quot;mitulgautam@outlook.com&quot;,
+  &quot;password&quot; : &quot;password&quot;
+}</bodyContent>
+        </request>
+      </historyItem>
+      <historyItem>
+        <option name="timestamp" value="1779120783114" />
+        <request method="POST" url="http://localhost:8080/api/v1/auth/login">
+          <bodyContent>{
+  &quot;email&quot; : &quot;mitulgautam@outlook.com&quot;,
+  &quot;password&quot; : &quot;password&quot;
+}</bodyContent>
+        </request>
+      </historyItem>
+      <historyItem>
+        <option name="timestamp" value="1779120772748" />
+        <request method="POST" url="http://localhost:8080/api/v1/auth/login">
+          <bodyContent>{
+  &quot;email&quot; : &quot;mitulgautam@outlook.com&quot;,
+  &quot;password&quot; : &quot;password&quot;
+}</bodyContent>
+        </request>
+      </historyItem>
+    </items>
+  </component>
+</project>
