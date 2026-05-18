@@ -1,0 +1,52 @@
+{
+  "info" : {
+    "name" : "UltimateREST Export",
+    "schema" : "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item" : [ {
+    "name" : "Default Collection",
+    "item" : [ {
+      "name" : "RegisterRequest",
+      "request" : {
+        "method" : "POST",
+        "header" : [ ],
+        "body" : {
+          "mode" : "raw",
+          "raw" : "{\n  \"email\" : \"mitulgautam@outlook.com\",\n  \"password\" : \"password\",\n  \"firstName\" : \"Mitul \",\n  \"lastName\" : \"Gautam\"\n}"
+        },
+        "url" : {
+          "raw" : "http://localhost:8081/api/v1/auth/register",
+          "query" : [ ]
+        }
+      }
+    }, {
+      "name" : "LoginRequest",
+      "request" : {
+        "method" : "POST",
+        "header" : [ ],
+        "body" : {
+          "mode" : "raw",
+          "raw" : "{\n  \"email\" : \"mitulgautam@outlook.com\",\n  \"password\" : \"password\"\n}"
+        },
+        "url" : {
+          "raw" : "http://localhost:8081/api/v1/auth/login",
+          "query" : [ ]
+        }
+      }
+    }, {
+      "name" : "RefreshToken",
+      "request" : {
+        "method" : "POST",
+        "header" : [ ],
+        "body" : {
+          "mode" : "raw",
+          "raw" : "{\n  \"refreshToken\" : \"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtaXR1bGdhdXRhbUBvdXRsb29rLmNvbSIsImlhdCI6MTc3OTEyMTk2MSwiZXhwIjoxNzc5NzI2NzYxfQ.WBsuxwLuIl79Cp-_KLD9WO3iH7inUm-kV6ZRrOcIjXo\"\n}"
+        },
+        "url" : {
+          "raw" : "http://localhost:8081/api/v1/auth/refresh",
+          "query" : [ ]
+        }
+      }
+    } ]
+  } ]
+}
