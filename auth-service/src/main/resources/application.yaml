@@ -8,7 +8,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/teamflow_auth
     username: postgres
-    password:
+    password: postgres
 
   jpa:
     hibernate:
@@ -27,6 +27,6 @@ logging:
     org.springframework.security: DEBUG
 
 jwt:
-  secret:
+  secret: TwAL3kKn3FkENk5RTPonWLvuz8CodAHdSs8dFz0D7kV
   access-token-expiration: 900000
   refresh-token-expiration: 604800000
